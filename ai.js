@@ -5,6 +5,7 @@
 //   chips   : [{ label, q }]，q 可以是字符串或返回字符串的函数
 //   context : 返回当前页面内容（字符串）的函数，会一起发给 AI
 //   bottom  : 按钮离底部的距离（像素），避开底部导航栏
+//   top     : 改成放在顶部（离顶部的像素），避开底部的键盘或按钮
 (function () {
   var URL_ = (window.AI_URL || 'https://chess-ai.pp-tracker-demo.workers.dev') + '/app';
 
@@ -69,9 +70,9 @@
     var bottom = cfg.bottom || 20;
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var btn = document.createElement('button');
-    btn.className = 'aiw-btn'; btn.style.bottom = bottom + 'px'; btn.textContent = '✨ AI';
+    btn.className = 'aiw-btn'; if (cfg.top) btn.style.top = cfg.top + 'px'; else btn.style.bottom = bottom + 'px'; btn.textContent = '✨ AI';
     var p = document.createElement('div');
-    p.className = 'aiw-panel'; p.style.bottom = (bottom + 56) + 'px';
+    p.className = 'aiw-panel'; if (cfg.top) p.style.top = (cfg.top + 52) + 'px'; else p.style.bottom = (bottom + 56) + 'px';
     p.innerHTML = '<div class="aiw-head"><span></span><button aria-label="关闭">×</button></div>' +
       '<div class="aiw-log"></div><div class="aiw-chips"></div>' +
       '<div class="aiw-note">AI 的回答可能有错，请自己判断。</div>' +
