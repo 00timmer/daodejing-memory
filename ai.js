@@ -87,9 +87,13 @@
       busy = true; add('aiw-q', esc(q));
       var wait = add('aiw-a', '思考中…');
       var ctx = ''; try { ctx = cfg.context ? String(cfg.context(q) || "") : ""; } catch (e) {}
-      ask('chat', q, ctx, history).then(function (a) {
-        wait.innerHTML = md(a); history.push({ q: q, a: a }); if (history.length > 4) history.shift();
-      }, function (e) { wait.className = 'aiw-msg aiw-err'; wait.textContent = e.message || 'AI 出错了'; })
+      // app 可以用 handle(q) 接管某些输入（比如一句话记账），返回 Promise<html>；返回空就按普通聊天处理
+      var custom = null; try { custom = cfg.handle ? cfg.handle(q, ctx) : null; } catch (e) {}
+      (custom || ask('chat', q, ctx, history).then(function (a) {
+        history.push({ q: q, a: a }); if (history.length > 4) history.shift(); return md(a);
+      })).then(function (html) {
+        wait.innerHTML = html;
+      },function (e) { wait.className = 'aiw-msg aiw-err'; wait.textContent = e.message || 'AI 出错了'; })
         .then(function () { busy = false; log.scrollTop = log.scrollHeight; });
     }
     (cfg.chips || []).forEach(function (c) {
