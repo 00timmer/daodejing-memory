@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>道德经 - 记忆训练</title>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #8B4513;
+  --primary-light: #A0522D;
+  --secondary: #D4A574;
+  --bg: #FDF5E6;
+  --bg-card: #FFFAF0;
+  --text: #2C1810;
+  --text-light: #5C4033;
+  --accent: #C41E3A;
+  --success: #2E7D32;
+  --warning: #E65100;
+  --level-a: #2E7D32;
+  --level-b: #E65100;
+  --level-c: #C41E3A;
+  --shadow: 0 2px 8px rgba(44, 24, 16, 0.1);
+  --shadow-hover: 0 4px 16px rgba(44, 24, 16, 0.18);
+  --radius: 8px;
+  --transition: 0.3s ease;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ==================== NAV ==================== */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.25);
+  padding-top: env(safe-area-inset-top);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.nav-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #FDF5E6;
+  padding: 12px 16px 12px 0;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  border-right: 1px solid rgba(253, 245, 230, 0.25);
+  margin-right: 8px;
+  user-select: none;
+}
+
+.nav-tabs {
+  display: flex;
+  list-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  padding: 14px 20px;
+  color: rgba(253, 245, 230, 0.7);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  transition: color var(--transition), border-color var(--transition);
+  border-bottom: 3px solid transparent;
+  user-select: none;
+}
+
+.nav-tab:hover {
+  color: #FDF5E6;
+}
+
+.nav-tab.active {
+  color: #FDF5E6;
+  border-bottom-color: var(--secondary);
+  font-weight: 600;
+}
+
+/* Nav toggle buttons */
+.nav-toggles {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nav-toggle-btn {
+  background: rgba(253, 245, 230, 0.15);
+  border: 1px solid rgba(253, 245, 230, 0.3);
+  color: rgba(253, 245, 230, 0.7);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.nav-toggle-btn:hover {
+  background: rgba(253, 245, 230, 0.25);
+  color: #FDF5E6;
+}
+
+.nav-toggle-btn.active {
+  background: rgba(253, 245, 230, 0.35);
+  color: #FDF5E6;
+  border-color: rgba(253, 245, 230, 0.6);
+}
+
+/* ==================== MAIN ==================== */
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+.view {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== COMMON ==================== */
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: var(--primary);
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
+.badge-a { background-color: var(--level-a); }
+.badge-b { background-color: var(--level-b); }
+.badge-c { background-color: var(--level-c); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition);
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FDF5E6;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+  box-shadow: var(--shadow);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: #a8182f;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #1b5e20;
+}
+
+.btn-warning {
+  background: var(--warning);
+  color: #fff;
+}
+
+.btn-warning:hover {
+  background: #bf360c;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #FDF5E6;
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  padding: 12px 28px;
+  font-size: 1rem;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition: box-shadow var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1.5px solid var(--secondary);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+/* ==================== SUB-TABS ==================== */
+
+.sub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 0;
+}
+
+.sub-tab {
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--text-light);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color var(--transition), border-color var(--transition);
+  user-select: none;
+}
+
+.sub-tab:hover {
+  color: var(--primary);
+}
+
+.sub-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.sub-view {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.sub-view.active {
+  display: block;
+}
+
+/* ==================== PINYIN (Ruby Annotation) ==================== */
+
+.ruby-text {
+  line-height: 2.8;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+.ruby-text ruby {
+  ruby-align: center;
+}
+
+.ruby-text rt {
+  font-size: 0.5em;
+  color: var(--text-light);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+}
+
+.ruby-text-sm {
+  font-size: 1rem;
+  line-height: 2.4;
+}
+
+/* Fallback for browsers without ruby support */
+.ruby-text rp {
+  display: none;
+}
+
+.pinyin-text {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.8;
+  font-family: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.pinyin-block {
+  margin-bottom: 8px;
+}
+
+.pinyin-block .pinyin-text {
+  margin-bottom: 2px;
+}
+
+/* ==================== INTERPRETATION ==================== */
+
+.interpretation-box {
+  background: #F5ECD7;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-top: 10px;
+  border-left: 3px solid var(--secondary);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+.interpretation-box .interp-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.interpretation-toggle {
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.interpretation-toggle:hover {
+  color: var(--accent);
+}
+
+/* ==================== DAILY CHAPTER ==================== */
+
+.daily-chapter-card {
+  background: linear-gradient(135deg, #FFFAF0 0%, #F5ECD7 100%);
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+  cursor: pointer;
+  transition: box-shadow var(--transition), transform 0.15s ease;
+}
+
+.daily-chapter-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.daily-chapter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.daily-chapter-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.daily-chapter-date {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.daily-chapter-preview {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.daily-chapter-interp {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.daily-chapter-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+/* ==================== TTS BUTTON ==================== */
+
+.tts-btn {
+  background: none;
+  border: 1.5px solid var(--secondary);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--primary);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.tts-btn:hover {
+  background: var(--primary);
+  color: #FDF5E6;
+  border-color: var(--primary);
+}
+
+.tts-btn.playing {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.tts-loop-btn.active {
+  background: #2a6a2a !important;
+  box-shadow: 0 0 8px #2ecc7188;
+}
+
+/* 浮动 TTS 控制面板 */
+#tts-float-panel {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: #2C1810;
+  padding: 10px 16px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.3);
+}
+
+.tts-panel-btn {
+  background: #555;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tts-panel-btn:active { opacity: 0.7; }
+.tts-panel-stop { background: #e55; }
+.tts-panel-loop.active { background: #2a6a2a; box-shadow: 0 0 8px #2ecc7188; }
+.tts-panel-sep { color: #555; font-size: 18px; }
+
+.tts-panel-speed {
+  background: #444;
+  color: #ccc;
+  border: 1px solid #666;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  min-width: 40px;
+  text-align: center;
+}
+
+.tts-panel-speed:active { opacity: 0.7; }
+
+.tts-panel-speed.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ==================== FAVORITE ==================== */
+
+.favorite-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: transform 0.15s ease;
+  user-select: none;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+.favorite-btn.active {
+  color: var(--accent);
+}
+
+/* ==================== TRAINING FILTER ==================== */
+
+.training-filter-bar {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.training-filter-bar label {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.training-filter-bar .filter-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.training-filter-bar input[type="number"] {
+  width: 60px;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+}
+
+.range-separator {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+/* ==================== DASHBOARD ==================== */
+
+.dashboard-welcome {
+  text-align: center;
+  padding: 32px 16px 24px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.stat-card.accent .stat-value { color: var(--accent); }
+.stat-card.green .stat-value  { color: var(--success); }
+.stat-card.orange .stat-value { color: var(--warning); }
+
+.dashboard-plan {
+  margin-bottom: 28px;
+}
+
+.plan-list {
+  list-style: none;
+  padding: 0;
+}
+
+.plan-list li {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--secondary);
+  font-size: 0.92rem;
+}
+
+.plan-list li:last-child {
+  border-bottom: none;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.quick-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--secondary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: border-color var(--transition), box-shadow var(--transition), transform 0.15s ease;
+}
+
+.quick-action-btn:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.quick-action-btn .action-icon {
+  font-size: 1.6rem;
+}
+
+/* ==================== CHAPTERS ==================== */
+
+.chapters-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.chapters-toolbar input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1.5px solid var(--secondary);
+  background: transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  transition: all var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--primary);
+  color: #FDF5E6;
+  border-color: var(--primary);
+}
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.chapter-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  position: relative;
+  transition: box-shadow var(--transition);
+}
+
+.chapter-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.chapter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.chapter-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-number {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.chapter-meta {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+
+.chapter-meta strong {
+  color: var(--text);
+}
+
+.chapter-fulltext {
+  display: none;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-top: 1px dashed var(--secondary);
+  font-size: 1.05rem;
+  line-height: 2.0;
+  white-space: pre-wrap;
+  background: #FFFCF5;
+  border-radius: var(--radius);
+}
+
+.chapter-fulltext.open {
+  display: block;
+}
+
+.chapter-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ==================== TRAINING ==================== */
+
+.training-area {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.training-prompt {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.training-prompt .prompt-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.training-prompt .prompt-content {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.training-reveal {
+  background: #fff;
+  border: 1.5px dashed var(--secondary);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  display: none;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+.training-reveal.open {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.training-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Palace Scan specific */
+.palace-timer {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.palace-progress {
+  width: 100%;
+  height: 6px;
+  background: var(--secondary);
+  border-radius: 3px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.palace-progress-bar {
+  height: 100%;
+  background: var(--success);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+/* ==================== TABLES ==================== */
+
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+thead {
+  background: var(--primary);
+  color: #FDF5E6;
+}
+
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: rgba(212, 165, 116, 0.1);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td input,
+td select {
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  width: auto;
+  min-width: 60px;
+}
+
+td .btn {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ==================== PROGRESS ==================== */
+
+.progress-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.progress-chart-placeholder {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-chart-placeholder canvas {
+  max-width: 100%;
+}
+
+/* ==================== MODAL ==================== */
+
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#modal.open {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 24, 16, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.modal-dialog {
+  position: relative;
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(44, 24, 16, 0.3);
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px 24px;
+  z-index: 1;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: background var(--transition);
+}
+
+.modal-close:hover {
+  background: rgba(44, 24, 16, 0.08);
+}
+
+.modal-body {
+  margin-bottom: 20px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ==================== TOAST ==================== */
+
+#toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--primary);
+  color: #FDF5E6;
+  padding: 12px 28px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.3);
+  font-size: 0.9rem;
+  z-index: 300;
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+}
+
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+#toast.toast-success {
+  background: var(--success);
+}
+
+#toast.toast-error {
+  background: var(--accent);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .nav-brand {
+    font-size: 1.1rem;
+    padding: 10px 12px 10px 0;
+    margin-right: 4px;
+  }
+
+  .nav-tab {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  .nav-toggles {
+    gap: 2px;
+  }
+
+  .nav-toggle-btn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+
+  main {
+    padding: 16px 12px 64px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chapters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .training-prompt {
+    padding: 24px 16px;
+  }
+
+  .training-prompt .prompt-content {
+    font-size: 1.2rem;
+  }
+
+  .modal-dialog {
+    max-height: 90vh;
+    padding: 20px 16px;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    padding: 8px 10px;
+  }
+
+  .training-filter-bar {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-inner {
+    padding: 0 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+    padding: 8px 8px 8px 0;
+  }
+
+  .nav-tab {
+    padding: 10px 10px;
+    font-size: 0.8rem;
+  }
+
+  .nav-toggles {
+    width: 100%;
+    justify-content: center;
+    padding: 4px 0 8px;
+    border-top: 1px solid rgba(253, 245, 230, 0.15);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px 10px;
+  }
+
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 1.5rem;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .chapters-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chapters-toolbar input[type="text"] {
+    max-width: 100%;
+  }
+}
+
+/* ==================== UTILITY ==================== */
+
+.text-center { text-align: center; }
+.text-muted  { color: var(--text-light); }
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8  { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.gap-8 { gap: 8px; }
+
+.hidden { display: none !important; }
+
+.divider {
+  border: none;
+  border-top: 1px dashed var(--secondary);
+  margin: 20px 0;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">道德经</div>
+    <ul class="nav-tabs" id="nav-tabs">
+      <li class="nav-tab active" data-view="dashboard">首页</li>
+      <li class="nav-tab" data-view="chapters">章节</li>
+      <li class="nav-tab" data-view="training">训练</li>
+      <li class="nav-tab" data-view="tables">表格</li>
+      <li class="nav-tab" data-view="progress">进度</li>
+    </ul>
+    <div class="nav-toggles">
+      <button class="nav-toggle-btn" id="toggle-pinyin">拼音</button>
+      <button class="nav-toggle-btn" id="toggle-interp">解释</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main>
+
+  <!-- ========== DASHBOARD ========== -->
+  <section id="view-dashboard" class="view active">
+    <div class="dashboard-welcome">
+      <h1>道德经记忆训练</h1>
+      <p>八十一章，日积月累，道法自然</p>
+    </div>
+
+    <!-- Daily Chapter -->
+    <div id="daily-chapter-container"></div>
+
+    <div class="stats-grid" id="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">已学章节</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-value" id="stat-level-a">0</div>
+        <div class="stat-label">A级（熟练）</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-value" id="stat-level-b">0</div>
+        <div class="stat-label">B级（基本）</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-value" id="stat-level-c">0</div>
+        <div class="stat-label">C级（初学）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-today-review">0</div>
+        <div class="stat-label">今日复习</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-due-today">0</div>
+        <div class="stat-label">待复习</div>
+      </div>
+      <div class="stat-card" style="border: 1.5px solid var(--accent);">
+        <div class="stat-value" id="stat-favorites" style="color:var(--accent);">0</div>
+        <div class="stat-label">收藏</div>
+      </div>
+    </div>
+
+    <div class="dashboard-plan card mb-24">
+      <h3>今日训练计划</h3>
+      <ul class="plan-list" id="dashboard-plan">
+        <li>加载中...</li>
+      </ul>
+    </div>
+
+    <h3>快速开始</h3>
+    <div class="quick-actions" id="quick-actions">
+      <button class="quick-action-btn" data-action="random-recall">
+        <span class="action-icon">&#x2753;</span>
+        <span>随机提取</span>
+      </button>
+      <button class="quick-action-btn" data-action="anchor-trigger">
+        <span class="action-icon">&#x1F4CD;</span>
+        <span>锚点触发</span>
+      </button>
+      <button class="quick-action-btn" data-action="keyword-trigger">
+        <span class="action-icon">&#x1F511;</span>
+        <span>关键词触发</span>
+      </button>
+      <button class="quick-action-btn" data-action="breakpoint">
+        <span class="action-icon">&#x1F4DC;</span>
+        <span>断点接龙</span>
+      </button>
+      <button class="quick-action-btn" data-action="palace-scan">
+        <span class="action-icon">&#x1F3DB;</span>
+        <span>宫殿扫描</span>
+      </button>
+      <button class="quick-action-btn" data-action="confusion">
+        <span class="action-icon">&#x1F50D;</span>
+        <span>辨析训练</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== CHAPTERS ========== -->
+  <section id="view-chapters" class="view">
+    <h2>章节浏览</h2>
+    <div class="chapters-toolbar">
+      <input type="text" id="chapter-search" placeholder="搜索章节号或关键词...">
+      <div class="filter-group" id="chapter-filters">
+        <button class="filter-btn active" data-level="all">全部</button>
+        <button class="filter-btn" data-level="A">A级</button>
+        <button class="filter-btn" data-level="B">B级</button>
+        <button class="filter-btn" data-level="C">C级</button>
+        <button class="filter-btn" data-level="fav" style="border-color:var(--accent);color:var(--accent);">收藏</button>
+      </div>
+    </div>
+    <div class="chapters-grid" id="chapters-grid">
+      <!-- Populated by app.js -->
+    </div>
+  </section>
+
+  <!-- ========== TRAINING ========== -->
+  <section id="view-training" class="view">
+    <h2>训练模式</h2>
+
+    <!-- Training Filter Bar -->
+    <div class="training-filter-bar" id="training-filter-bar">
+      <label>筛选：</label>
+      <div class="filter-group" id="training-filter-group">
+        <button class="filter-btn active" data-tfilter="all">全部</button>
+        <button class="filter-btn" data-tfilter="fav" style="border-color:var(--accent);color:var(--accent);">收藏</button>
+        <button class="filter-btn" data-tfilter="range">按范围</button>
+        <button class="filter-btn" data-tfilter="A">A级</button>
+        <button class="filter-btn" data-tfilter="B">B级</button>
+        <button class="filter-btn" data-tfilter="C">C级</button>
+      </div>
+      <div id="training-range-inputs" class="hidden" style="display:none;">
+        <input type="number" id="training-range-start" min="1" max="81" value="1" placeholder="起">
+        <span class="range-separator">~</span>
+        <input type="number" id="training-range-end" min="1" max="81" value="81" placeholder="止">
+      </div>
+    </div>
+
+    <div class="sub-tabs" id="training-tabs">
+      <div class="sub-tab active" data-subtab="random-recall">随机提取</div>
+      <div class="sub-tab" data-subtab="anchor-trigger">锚点触发</div>
+      <div class="sub-tab" data-subtab="keyword-trigger">关键词触发</div>
+      <div class="sub-tab" data-subtab="breakpoint">断点接龙</div>
+      <div class="sub-tab" data-subtab="palace-scan">宫殿扫描</div>
+      <div class="sub-tab" data-subtab="confusion">辨析训练</div>
+    </div>
+
+    <!-- Random Recall -->
+    <div id="training-random-recall" class="sub-view active">
+      <div class="training-area">
+        <div class="training-prompt">
+          <div class="prompt-label">请背诵以下章节</div>
+          <div class="prompt-content" id="random-recall-prompt">点击"开始"抽取章节</div>
+        </div>
+        <div class="training-reveal" id="random-recall-reveal"></div>
+        <div class="training-controls">
+          <button class="btn btn-primary btn-lg" id="random-recall-start">开始</button>
+          <button class="btn btn-outline btn-lg hidden" id="random-recall-show">显示答案</button>
+          <button class="btn btn-success hidden" id="random-recall-pass">成功</button>
+          <button class="btn btn-accent hidden" id="random-recall-fail">失败</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anchor Trigger -->
+    <div id="training-anchor-trigger" class="sub-view">
+      <div class="training-area">
+        <div class="training-prompt">
+          <div class="prompt-label">锚点位置</div>
+          <div class="prompt-content" id="anchor-trigger-prompt">点击"开始"抽取锚点</div>
+        </div>
+        <div class="training-reveal" id="anchor-trigger-reveal"></div>
+        <div class="training-controls">
+          <button class="btn btn-primary btn-lg" id="anchor-trigger-start">开始</button>
+          <button class="btn btn-outline btn-lg hidden" id="anchor-trigger-show">显示答案</button>
+          <button class="btn btn-success hidden" id="anchor-trigger-pass">成功</button>
+          <button class="btn btn-accent hidden" id="anchor-trigger-fail">失败</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyword Trigger -->
+    <div id="training-keyword-trigger" class="sub-view">
+      <div class="training-area">
+        <div class="training-prompt">
+          <div class="prompt-label">关键词</div>
+          <div class="prompt-content" id="keyword-trigger-prompt">点击"开始"抽取关键词</div>
+        </div>
+        <div class="training-reveal" id="keyword-trigger-reveal"></div>
+        <div class="training-controls">
+          <button class="btn btn-primary btn-lg" id="keyword-trigger-start">开始</button>
+          <button class="btn btn-outline btn-lg hidden" id="keyword-trigger-show">显示答案</button>
+          <button class="btn btn-success hidden" id="keyword-trigger-pass">成功</button>
+          <button class="btn btn-accent hidden" id="keyword-trigger-fail">失败</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breakpoint Continuation -->
+    <div id="training-breakpoint" class="sub-view">
+      <div class="training-area">
+        <div class="training-prompt">
+          <div class="prompt-label">请接续以下内容</div>
+          <div class="prompt-content" id="breakpoint-prompt" style="font-size:1.1rem; text-align:left;">点击"开始"抽取断点</div>
+        </div>
+        <div class="training-reveal" id="breakpoint-reveal"></div>
+        <div class="training-controls">
+          <button class="btn btn-primary btn-lg" id="breakpoint-start">开始</button>
+          <button class="btn btn-outline btn-lg hidden" id="breakpoint-show">显示答案</button>
+          <button class="btn btn-success hidden" id="breakpoint-pass">成功</button>
+          <button class="btn btn-accent hidden" id="breakpoint-fail">失败</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palace Scan -->
+    <div id="training-palace-scan" class="sub-view">
+      <div class="training-area">
+        <div class="training-prompt">
+          <div class="prompt-label">宫殿扫描</div>
+          <div class="palace-timer" id="palace-timer">00:00</div>
+          <div class="palace-progress">
+            <div class="palace-progress-bar" id="palace-progress-bar"></div>
+          </div>
+          <div class="prompt-content" id="palace-prompt">点击"开始"进行宫殿扫描</div>
+          <div class="text-muted" id="palace-counter" style="font-size:0.85rem;"></div>
+        </div>
+        <div class="training-reveal" id="palace-reveal"></div>
+        <div class="training-controls">
+          <button class="btn btn-primary btn-lg" id="palace-start">开始扫描</button>
+          <button class="btn btn-success btn-lg hidden" id="palace-next">下一个</button>
+          <button class="btn btn-outline hidden" id="palace-show-detail">查看详情</button>
+        </div>
+        <div class="text-center mt-16">
+          <div id="palace-result" class="hidden card" style="font-size:1.1rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confusion Analysis -->
+    <div id="training-confusion" class="sub-view">
+      <div class="training-area">
+        <div class="training-prompt">
+          <div class="prompt-label">辨析关键词</div>
+          <div class="prompt-content" id="confusion-prompt">点击"开始"抽取辨析词</div>
+        </div>
+        <div class="training-reveal" id="confusion-reveal"></div>
+        <div class="training-controls">
+          <button class="btn btn-primary btn-lg" id="confusion-start">开始</button>
+          <button class="btn btn-outline btn-lg hidden" id="confusion-show">显示答案</button>
+          <button class="btn btn-success hidden" id="confusion-pass">成功</button>
+          <button class="btn btn-accent hidden" id="confusion-fail">失败</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TABLES ========== -->
+  <section id="view-tables" class="view">
+    <h2>数据表格</h2>
+    <div class="sub-tabs" id="table-tabs">
+      <div class="sub-tab active" data-subtab="anchor-table">锚点对应表</div>
+      <div class="sub-tab" data-subtab="level-table">分级表</div>
+      <div class="sub-tab" data-subtab="confusion-table">辨析表</div>
+      <div class="sub-tab" data-subtab="error-log">易错记录</div>
+    </div>
+
+    <!-- Anchor Table -->
+    <div id="table-anchor-table" class="sub-view active">
+      <div class="table-toolbar">
+        <h3>锚点对应表</h3>
+        <button class="btn btn-sm btn-primary" id="anchor-table-save">保存修改</button>
+      </div>
+      <div class="table-container">
+        <table id="anchor-table">
+          <thead>
+            <tr>
+              <th>章</th>
+              <th>锚点位置</th>
+              <th>超级图像</th>
+              <th>核心意象</th>
+            </tr>
+          </thead>
+          <tbody id="anchor-table-body">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Level Table -->
+    <div id="table-level-table" class="sub-view">
+      <div class="table-toolbar">
+        <h3>分级表</h3>
+        <div class="filter-group" id="level-table-filters">
+          <button class="filter-btn active" data-level="all">全部</button>
+          <button class="filter-btn" data-level="A">A级</button>
+          <button class="filter-btn" data-level="B">B级</button>
+          <button class="filter-btn" data-level="C">C级</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table id="level-table">
+          <thead>
+            <tr>
+              <th>章</th>
+              <th>等级</th>
+              <th>核心主题</th>
+              <th>结构类型</th>
+            </tr>
+          </thead>
+          <tbody id="level-table-body">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Confusion Table -->
+    <div id="table-confusion-table" class="sub-view">
+      <div class="table-toolbar">
+        <h3>辨析表</h3>
+        <button class="btn btn-sm btn-primary" id="confusion-table-add">添加条目</button>
+      </div>
+      <div class="table-container">
+        <table id="confusion-table">
+          <thead>
+            <tr>
+              <th>关键词</th>
+              <th>相关章节</th>
+              <th>辨析要点</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="confusion-table-body">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Error Log -->
+    <div id="table-error-log" class="sub-view">
+      <div class="table-toolbar">
+        <h3>易错记录</h3>
+        <button class="btn btn-sm btn-accent" id="error-log-add">添加记录</button>
+      </div>
+      <div class="table-container">
+        <table id="error-log-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>章节</th>
+              <th>卡住位置</th>
+              <th>类型</th>
+              <th>修复动作</th>
+              <th>已解决</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="error-log-body">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROGRESS ========== -->
+  <section id="view-progress" class="view">
+    <h2>学习进度</h2>
+
+    <div class="progress-stats" id="progress-overview-stats">
+      <div class="stat-card green">
+        <div class="stat-value" id="progress-graduated">0</div>
+        <div class="stat-label">已毕业章节</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="progress-in-review">0</div>
+        <div class="stat-label">复习中</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-value" id="progress-due">0</div>
+        <div class="stat-label">待复习</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-value" id="progress-avg-streak">0</div>
+        <div class="stat-label">平均连续成功</div>
+      </div>
+    </div>
+
+    <div class="progress-chart-placeholder" id="palace-scan-chart">
+      <h3>宫殿扫描用时记录</h3>
+      <canvas id="scan-time-canvas" width="600" height="240"></canvas>
+      <p class="text-muted mt-8" id="scan-time-empty">暂无扫描记录</p>
+    </div>
+
+    <div class="progress-filters" id="progress-filters">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="due">待复习</button>
+      <button class="filter-btn" data-filter="graduated">已毕业</button>
+    </div>
+
+    <div class="table-container">
+      <table id="progress-table">
+        <thead>
+          <tr>
+            <th>章</th>
+            <th>等级</th>
+            <th>上次复习</th>
+            <th>下次复习</th>
+            <th>连续成功</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="progress-table-body">
+          <!-- Populated by app.js -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== MODAL ==================== -->
+<div id="modal">
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="modal-dialog" id="modal-dialog">
+    <div class="modal-header">
+      <h3 id="modal-title">编辑</h3>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- Dynamic content -->
+    </div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn btn-outline" id="modal-cancel">取消</button>
+      <button class="btn btn-primary" id="modal-confirm">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast"></div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="ai-app.js"></script>
+<script src="ai.js"></script>
+
+</body>
+</html>
